@@ -1,1 +1,63 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --tf-blue: #2563eb;
+  --tf-blue-dark: #1e40af;
+  --tf-black: #0f172a;
+  --tf-text: #333333;
+  --tf-muted: #666666;
+  --tf-soft: #999999;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--tf-text);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: #1e2a78;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+p {
+  color: #555555;
+}
+
+p,
+small,
+span,
+label,
+input,
+textarea,
+select,
+button,
+a {
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+button,
+.btn-primary,
+.btn-secondary,
+.btn-create,
+.btn-add,
+.btn-invite {
+  font-weight: 600;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--tf-soft);
+  font-weight: 500;
+}
+
+i {
+  line-height: 1;
+}

@@ -1,0 +1,64 @@
+<div class="settings-page">
+
+  <header class="page-header">
+    <h1>Paramètres de base</h1>
+    <p class="subtitle">Configuration simple du site</p>
+  </header>
+
+  <div class="settings-card">
+    
+    <div class="form-group">
+      <label>Nom du site</label>
+      <input 
+        type="text" 
+        [(ngModel)]="settings.siteName"
+        placeholder="Ex: TaskFlow"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Email de contact</label>
+      <input 
+        type="email" 
+        [(ngModel)]="settings.contactEmail"
+        placeholder="Ex: admin@site.com"
+      />
+    </div>
+
+    <div class="toggle-group">
+      <div class="toggle-info">
+        <span class="toggle-label">Autoriser les inscriptions</span>
+        <span class="toggle-desc">Permettre aux nouveaux de créer un compte</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" [(ngModel)]="settings.allowRegistration" />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-group">
+      <div class="toggle-info">
+        <span class="toggle-label">Mode maintenance</span>
+        <span class="toggle-desc">Rendre le site inaccessible temporairement</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" [(ngModel)]="settings.maintenanceMode" />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="form-footer">
+      <div 
+        class="save-message" 
+        *ngIf="saveMessage"
+        [class.success]="saveSuccess">
+        {{ saveMessage }}
+      </div>
+      <button class="btn-primary" (click)='saveSettings()'>
+        Enregistrer les changements
+      </button>
+    </div>
+
+  </div>
+
+</div>

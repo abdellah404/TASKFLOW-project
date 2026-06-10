@@ -1,0 +1,62 @@
+<div class="layout">
+
+  <!-- NAVBAR FIXE EN HAUT -->
+  <nav class="navbar">
+    
+    <!-- Logo + nom (clic = retour aux projets) -->
+    <a [routerLink]="['/projects']" class="navbar-brand">
+      <div class="brand-logo">P1</div>
+      <span class="brand-name">TaskFlow</span>
+    </a>
+
+    <!-- Liens de navigation -->
+    <div class="navbar-links">
+      @if (!auth.isAdmin()) {
+        <a 
+          routerLink="/projects" 
+          routerLinkActive="active"
+          class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-folder-kanban"></i></span>
+          <span>Projets</span>
+        </a>
+        
+        <a 
+          routerLink="/tasks" 
+          routerLinkActive="active"
+          class="nav-link">
+          <span class="nav-icon"><i class="fa-solid fa-list-check"></i></span>
+          <span>Mes Tâches</span>
+        </a>
+      }
+
+      <!-- Lien Admin (visible uniquement pour les admins) -->
+      @if (auth.isAdmin()) {
+        <a 
+          routerLink="/admin" 
+          routerLinkActive="active"
+          class="nav-link admin-link">
+          <span class="nav-icon"><i class="fa-solid fa-shield-halved"></i></span>
+          <span>Administration</span>
+        </a>
+      }
+    </div>
+
+    <!-- Avatar + menu utilisateur -->
+    <div class="navbar-user">
+      <button class="logout-top-btn" type="button" (click)="logout()" title="Déconnexion">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+      <button class="user-btn" type="button">
+        <div class="user-avatar">{{ currentUserInitials }}</div>
+        <span class="user-name">{{ currentUserName }}</span>
+      </button>
+    </div>
+
+  </nav>
+
+  <!-- CONTENU DES PAGES (CHANGE SELON LA ROUTE) -->
+  <main class="content">
+    <router-outlet />
+  </main>
+
+</div>

@@ -1,0 +1,33 @@
+<div class="kanban-column">
+  
+  <!-- En-tête de colonne -->
+  <header class="column-header">
+    <div class="column-title">
+      <span class="column-dot" [style.background]="color"></span>
+      <h3>{{ title }}</h3>
+      <span class="column-count">{{ tasks.length }}</span>
+    </div>
+  </header>
+
+  <!-- Liste des tâches -->
+  <div class="column-tasks">
+    @for (task of tasks; track task.id) {
+      <app-task-card
+        [task]="task"
+        [assignee]="getAssignee(task)"
+        [canEdit]="canEditTask(task)"
+        [canDelete]="canDeleteTask(task)"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)">
+      </app-task-card>
+    }
+
+    <!-- Message si colonne vide -->
+    @if (tasks.length === 0) {
+    <div class="empty-column">
+      <p>Aucune tâche</p>
+    </div>
+    }
+  </div>
+
+</div>

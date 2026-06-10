@@ -1,0 +1,151 @@
+<!-- Overlay -->
+<div class="modal-overlay" (click)="onCancel()">
+  
+  <!-- Modal -->
+  <div class="modal" (click)="$event.stopPropagation()">
+    
+    <!-- Header -->
+    <header class="modal-header">
+      <h2>{{ statusOnly ? 'Changer le statut' : (isEditMode ? 'Modifier la tâche' : 'Nouvelle tâche') }}</h2>
+      <button class="close-btn" (click)="onCancel()">×</button>
+    </header>
+
+    <!-- Formulaire -->
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="modal-body">
+      
+      <!-- Titre -->
+      <div class="form-group">
+        <label for="title">
+          Titre <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="title"
+          formControlName="title"
+          placeholder="Ex: Refonte page d'accueil"
+          [readonly]="statusOnly"
+          [class.error]="title?.invalid && title?.touched"
+        />
+        @if (title?.invalid && title?.touched) {
+        <small class="error-text">
+          @if (title?.errors?.['required']) {
+            <span>Le titre est obligatoire</span>
+          }
+          @if (title?.errors?.['minlength']) {
+            <span>Minimum 3 caractères</span>
+          }
+        </small>
+        }
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="3"
+          placeholder="Décrivez la tâche (optionnel)"
+          [readonly]="statusOnly"
+        ></textarea>
+      </div>
+
+      <!-- Priorité (radio buttons) -->
+      <div class="form-group">
+        <label>
+          Priorité <span class="required">*</span>
+        </label>
+        <div class="priority-options">
+          @for (p of priorities; track p.value) {
+            <label
+              class="priority-option"
+              [class.selected]="priority?.value === p.value"
+              [style.--priority-color]="p.color">
+              <input
+                type="radio"
+                [value]="p.value"
+                [disabled]="statusOnly"
+                formControlName="priority" />
+              <span class="priority-dot" [style.background]="p.color"></span>
+              <span class="priority-label">{{ p.label }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <!-- Statut + Date sur la même ligne -->
+      <div class="form-row">
+        
+        <div class="form-group">
+          <label for="status">Statut</label>
+          <select id="status" formControlName="status">
+            @for (s of statuses; track s.value) {
+              <option [value]="s.value">{{ s.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="dueDate">Date d'échéance</label>
+          <input
+            type="date"
+            id="dueDate"
+            [readonly]="statusOnly"
+            formControlName="dueDate"
+          />
+        </div>
+
+      </div>
+
+      <!-- Assigné à -->
+      <div class="form-group">
+        <label for="userId">
+          Assigné à <span class="required">*</span>
+        </label>
+        <div class="assignee-wrapper">
+          @if (getSelectedMember(); as member) {
+            <div
+              class="assignee-preview"
+              [style.background]="member.avatarColor">
+              {{ getInitials(member.name) }}
+            </div>
+          }
+          <select 
+            id="userId" 
+            formControlName="userId" 
+            [disabled]="statusOnly"
+            class="assignee-select">
+            <option value="" disabled>Sélectionner un membre</option>
+            @for (member of members; track member.id) {
+              <option [value]="member.id">{{ member.name }}</option>
+            }
+          </select>
+        </div>
+        @if (userId?.invalid && userId?.touched) {
+        <small class="error-text">
+          Veuillez sélectionner un membre
+        </small>
+        }
+      </div>
+
+    </form>
+
+    <!-- Footer -->
+    <footer class="modal-footer">
+      <button 
+        type="button" 
+        class="btn-secondary" 
+        (click)="onCancel()">
+        Annuler
+      </button>
+      <button 
+        type="button" 
+        class="btn-primary" 
+        (click)="onSubmit()"
+        [disabled]="taskForm.invalid">
+        {{ statusOnly ? 'Changer le statut' : (isEditMode ? 'Enregistrer' : 'Créer la tâche') }}
+      </button>
+    </footer>
+
+  </div>
+</div>

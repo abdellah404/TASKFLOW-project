@@ -1,0 +1,151 @@
+<!-- Overlay sombre derrière le modal -->
+<div class="modal-overlay" (click)="onCancel()">
+  
+  <!-- Modal (clic dessus n'annule pas) -->
+  <div class="modal" (click)="$event.stopPropagation()">
+    
+    <!-- En-tête -->
+    <header class="modal-header">
+      <h2>{{ isEditMode ? 'Modifier le projet' : 'Nouveau projet' }}</h2>
+      <button class="close-btn" (click)="onCancel()">×</button>
+    </header>
+
+    <!-- Formulaire -->
+    <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="modal-body">
+      
+      <!-- Nom du projet -->
+      <div class="form-group">
+        <label for="name">
+          Nom du projet <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          placeholder="Ex: Marketing Q2"
+          [class.error]="name?.invalid && name?.touched"
+        />
+        @if (name?.invalid && name?.touched) {
+        <small class="error-text">
+          @if (name?.errors?.['required']) {
+            <span>Le nom est obligatoire</span>
+          }
+          @if (name?.errors?.['minlength']) {
+            <span>Minimum 3 caractères</span>
+          }
+        </small>
+        }
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="3"
+          placeholder="Décrivez brièvement le projet (optionnel)"
+        ></textarea>
+      </div>
+
+      <!-- Section équipe -->
+      <div class="team-section">
+        <h3>Équipe du projet</h3>
+        <p class="section-subtitle">Recherchez et ajoutez les membres par email</p>
+
+        <!-- Champ de recherche -->
+        <div class="search-row">
+          <div class="search-input">
+            <span class="search-icon"><i class="fa-solid fa-envelope"></i></span>
+            <input
+              type="email"
+              [(ngModel)]="searchEmail"
+              [ngModelOptions]="{ standalone: true }"
+              (keyup.enter)="searchUser()"
+              placeholder="email@example.com"
+              [class.error]="searchError"
+            />
+          </div>
+          <button 
+            type="button" 
+            class="btn-search" 
+            (click)="searchUser()"
+            [disabled]="searchLoading">
+            @if (!searchLoading) {
+              <span>Rechercher</span>
+            } @else {
+              <span>...</span>
+            }
+          </button>
+        </div>
+        
+        @if (searchError) {
+        <small class="error-text">
+          {{ searchError }}
+        </small>
+        }
+
+        <!-- Liste des membres -->
+        <div class="members-section">
+          <div class="members-header">
+            <span class="members-title">
+              Membres ajoutés ({{ selectedMembers.length }})
+            </span>
+          </div>
+
+          <div class="members-list">
+            @for (member of selectedMembers; track member.id) {
+            <div 
+              class="member-item">
+              
+              <div 
+                class="member-avatar"
+                [style.background]="member.avatarColor">
+                {{ getInitials(member.name) }}
+              </div>
+              
+              <div class="member-info">
+                <div class="member-name">
+                  {{ member.name }}
+                  @if (isOwner(member.id)) {
+                    <span class="owner-badge">Propriétaire</span>
+                  }
+                </div>
+                <div class="member-email">{{ member.email }}</div>
+              </div>
+
+              <button 
+                type="button"
+                class="remove-btn" 
+                (click)="removeMember(member.id)"
+                [disabled]="isOwner(member.id)"
+                [title]="isOwner(member.id) ? 'Le propriétaire ne peut pas être retiré' : 'Retirer'">
+                ×
+              </button>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Pied du modal -->
+    <footer class="modal-footer">
+      <button 
+        type="button" 
+        class="btn-secondary" 
+        (click)="onCancel()">
+        Annuler
+      </button>
+      <button 
+        type="button" 
+        class="btn-primary" 
+        (click)="onSubmit()"
+        [disabled]="projectForm.invalid">
+        {{ isEditMode ? 'Mettre à jour' : 'Créer le projet' }}
+      </button>
+    </footer>
+
+  </div>
+</div>

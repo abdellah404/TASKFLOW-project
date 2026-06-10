@@ -1,0 +1,57 @@
+<div class="layout">
+
+  <!-- NAVBAR FIXE EN HAUT (ADMIN) -->
+  <nav class="navbar">
+    
+    <!-- Logo + badge ADMIN -->
+    <a [routerLink]="['/admin/users']" class="navbar-brand">
+      <div class="brand-logo">P1</div>
+      <span class="brand-name">TaskFlow</span>
+      <span class="admin-badge">ADMIN</span>
+    </a>
+
+    <!-- Liens de navigation admin -->
+    <div class="navbar-links">
+      <a 
+        routerLink="/admin/users" 
+        routerLinkActive="active"
+        class="nav-link">
+        <span class="nav-icon">👥</span>
+        <span>Utilisateurs</span>
+      </a>
+
+      <a 
+        routerLink="/admin/stats" 
+        routerLinkActive="active"
+        class="nav-link">
+        <span class="nav-icon">📈</span>
+        <span>Statistiques</span>
+      </a>
+      
+      <a 
+        routerLink="/admin/settings" 
+        routerLinkActive="active"
+        class="nav-link">
+        <span class="nav-icon">⚙️</span>
+        <span>Paramètres</span>
+      </a>
+      
+    
+    </div>
+
+    <!-- Avatar + menu utilisateur -->
+    <div class="navbar-user">
+      <button class="user-btn" type="button">
+        <div class="user-avatar">{{ currentUserInitials }}</div>
+        <span class="user-name">{{ currentUserName }}</span>
+      </button>
+    </div>
+
+  </nav>
+
+  <!-- CONTENU DES PAGES ADMIN -->
+  <main class="content">
+    <router-outlet />
+  </main>
+
+</div>

@@ -1,0 +1,561 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Sara Admin",
+      "email": "admin@taskflow.ma",
+      "password": "123456",
+      "role": "admin",
+      "avatarColor": "#2563eb"
+    },
+    {
+      "id": "2",
+      "name": "Sara Ali",
+      "email": "sara@taskflow.ma",
+      "password": "123456",
+      "role": "user",
+      "avatarColor": "#0f172a"
+    },
+    {
+      "id": "3",
+      "name": "Youssef Amrani",
+      "email": "youssef@taskflow.ma",
+      "password": "123456",
+      "role": "user",
+      "avatarColor": "#1d4ed8"
+    },
+    {
+      "id": "4",
+      "name": "Mehdi Karim",
+      "email": "mehdi@taskflow.ma",
+      "password": "123456",
+      "role": "user",
+      "avatarColor": "#334155"
+    },
+    {
+      "id": "5",
+      "name": "Amal Benani",
+      "email": "amal@taskflow.ma",
+      "password": "123456",
+      "role": "user",
+      "avatarColor": "#64748b"
+    },
+    {
+      "name": "abdellah",
+      "email": "abdellah@taskflow.ma",
+      "password": "123456",
+      "role": "user",
+      "avatarColor": "#2563eb",
+      "id": "OpEL-lISOaI"
+    },
+    {
+      "name": "ahmed ettouhami",
+      "email": "ahmed@taskflow.ma",
+      "password": "123456",
+      "role": "user",
+      "avatarColor": "#2563eb",
+      "id": "cFUJRMHvdQw"
+    },
+    {
+      "name": "omar",
+      "email": "omar@taskflow.ma",
+      "password": "123456",
+      "role": "user",
+      "avatarColor": "#2563eb",
+      "id": "b0rvfLmswuU"
+    },
+    {
+      "name": "Oumaima Saadi ",
+      "email": "oumaima@gmail.com",
+      "password": "123456",
+      "role": "user",
+      "avatarColor": "#2563eb",
+      "id": "RcPrEYZd37o"
+    }
+  ],
+  "projects": [
+    {
+      "id": "1",
+      "name": "Marketing",
+      "description": "Campagne marketing du deuxième trimestre",
+      "ownerId": "2",
+      "memberIds": [
+        "2"
+      ],
+      "createdAt": "2026-05-01",
+      "members": [
+        {
+          "id": "2",
+          "name": "Sara Ali",
+          "email": "sara@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#0f172a"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "2",
+          "title": "Article blog SEO",
+          "description": "Publier un article optimisé",
+          "priority": "moyenne",
+          "status": "a_faire",
+          "dueDate": "2026-06-03",
+          "projectId": "1",
+          "userId": "3",
+          "createdAt": "2026-05-20"
+        },
+        {
+          "title": "Rédaction livre blanc",
+          "description": "Plan et première version",
+          "priority": "haute",
+          "status": "termine",
+          "dueDate": "2026-06-07",
+          "userId": "2",
+          "projectId": "1",
+          "id": "4"
+        }
+      ],
+      "taskCount": 2,
+      "completedCount": 1,
+      "progress": 50
+    },
+    {
+      "id": "2",
+      "name": "Refonte site web",
+      "description": "Nouveau design et migration vers Angular",
+      "ownerId": "3",
+      "memberIds": [
+        "3",
+        "5"
+      ],
+      "createdAt": "2026-05-10"
+    },
+    {
+      "name": "angular project",
+      "description": "test",
+      "ownerId": "OpEL-lISOaI",
+      "memberIds": [
+        "OpEL-lISOaI",
+        "2"
+      ],
+      "members": [
+        {
+          "name": "abdellah",
+          "email": "abdellah@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "OpEL-lISOaI"
+        },
+        {
+          "id": "2",
+          "name": "Sara Ali",
+          "email": "sara@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#0f172a"
+        }
+      ],
+      "createdAt": "2026-05-26T12:34:17.968Z",
+      "taskCount": 0,
+      "completedCount": 0,
+      "progress": 0,
+      "id": "s6bEuthK1HM"
+    },
+    {
+      "name": "c++",
+      "description": "",
+      "ownerId": "cFUJRMHvdQw",
+      "memberIds": [
+        "cFUJRMHvdQw",
+        "OpEL-lISOaI",
+        "2"
+      ],
+      "members": [
+        {
+          "name": "ahmed ettouhami",
+          "email": "ahmed@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "cFUJRMHvdQw"
+        },
+        {
+          "name": "abdellah",
+          "email": "abdellah@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "OpEL-lISOaI"
+        },
+        {
+          "id": "2",
+          "name": "Sara Ali",
+          "email": "sara@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#0f172a"
+        }
+      ],
+      "createdAt": "2026-05-26T13:02:58.205Z",
+      "taskCount": 0,
+      "completedCount": 0,
+      "progress": 0,
+      "id": "pzD0skjZkOc"
+    },
+    {
+      "name": "app mobile",
+      "description": "",
+      "ownerId": "OpEL-lISOaI",
+      "memberIds": [
+        "OpEL-lISOaI",
+        "cFUJRMHvdQw",
+        "2"
+      ],
+      "members": [
+        {
+          "name": "abdellah",
+          "email": "abdellah@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "OpEL-lISOaI"
+        },
+        {
+          "name": "ahmed ettouhami",
+          "email": "ahmed@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "cFUJRMHvdQw"
+        },
+        {
+          "id": "2",
+          "name": "Sara Ali",
+          "email": "sara@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#0f172a"
+        }
+      ],
+      "createdAt": "2026-05-26T13:20:45.599Z",
+      "taskCount": 0,
+      "completedCount": 0,
+      "progress": 0,
+      "id": "g4yz2TdhqXc"
+    },
+    {
+      "name": "desktop",
+      "description": "",
+      "ownerId": "OpEL-lISOaI",
+      "memberIds": [
+        "OpEL-lISOaI",
+        "b0rvfLmswuU",
+        "2"
+      ],
+      "members": [
+        {
+          "name": "abdellah",
+          "email": "abdellah@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "OpEL-lISOaI"
+        },
+        {
+          "name": "omar",
+          "email": "omar@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "b0rvfLmswuU"
+        },
+        {
+          "id": "2",
+          "name": "Sara Ali",
+          "email": "sara@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#0f172a"
+        }
+      ],
+      "createdAt": "2026-05-26T13:26:52.244Z",
+      "taskCount": 0,
+      "completedCount": 0,
+      "progress": 0,
+      "id": "0L-McI8dqCo"
+    },
+    {
+      "name": "hhhh",
+      "description": "",
+      "ownerId": "2",
+      "memberIds": [
+        "2",
+        "b0rvfLmswuU"
+      ],
+      "members": [
+        {
+          "id": "2",
+          "name": "Sara Ali",
+          "email": "sara@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#0f172a"
+        },
+        {
+          "name": "omar",
+          "email": "omar@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "b0rvfLmswuU"
+        }
+      ],
+      "createdAt": "2026-05-26T13:50:28.248Z",
+      "taskCount": 0,
+      "completedCount": 0,
+      "progress": 0,
+      "id": "oaW7RLOViX8"
+    },
+    {
+      "name": "GTK",
+      "description": "",
+      "ownerId": "RcPrEYZd37o",
+      "memberIds": [
+        "RcPrEYZd37o",
+        "2"
+      ],
+      "members": [
+        {
+          "name": "Oumaima Saadi ",
+          "email": "oumaima@gmail.com",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "RcPrEYZd37o"
+        },
+        {
+          "id": "2",
+          "name": "Sara Ali",
+          "email": "sara@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#0f172a"
+        }
+      ],
+      "createdAt": "2026-05-28T19:02:11.678Z",
+      "taskCount": 0,
+      "completedCount": 0,
+      "progress": 0,
+      "id": "Nv73xoVqIAA"
+    },
+    {
+      "name": "TaskFlow",
+      "description": "Application web de gestion de projets collaboratifs permettant l’organisation, le suivi et l’attribution des tâches à l’aide d’un tableau Kanban. ",
+      "ownerId": "2",
+      "memberIds": [
+        "2",
+        "RcPrEYZd37o"
+      ],
+      "members": [
+        {
+          "id": "2",
+          "name": "Sara Ali",
+          "email": "sara@taskflow.ma",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#0f172a"
+        },
+        {
+          "name": "Oumaima Saadi ",
+          "email": "oumaima@gmail.com",
+          "password": "123456",
+          "role": "user",
+          "avatarColor": "#2563eb",
+          "id": "RcPrEYZd37o"
+        }
+      ],
+      "createdAt": "2026-06-06T09:48:55.971Z",
+      "taskCount": 0,
+      "completedCount": 0,
+      "progress": 0,
+      "id": "tuUGBQmIep4"
+    }
+  ],
+  "tasks": [
+    {
+      "title": "Rédaction livre blanc",
+      "description": "Plan et première version",
+      "priority": "haute",
+      "status": "termine",
+      "dueDate": "2026-06-07",
+      "userId": "2",
+      "projectId": "1",
+      "id": "4"
+    },
+    {
+      "id": "6",
+      "title": "Maquette homepage",
+      "description": "Préparer une maquette simple",
+      "priority": "moyenne",
+      "status": "a_faire",
+      "dueDate": "2026-06-08",
+      "projectId": "2",
+      "userId": "3",
+      "createdAt": "2026-05-23"
+    },
+    {
+      "id": "7",
+      "title": "Tests responsive",
+      "description": "Vérifier mobile et desktop",
+      "priority": "basse",
+      "status": "en_cours",
+      "dueDate": "2026-06-10",
+      "projectId": "2",
+      "userId": "5",
+      "createdAt": "2026-05-23"
+    },
+    {
+      "title": "hello",
+      "description": "test",
+      "priority": "haute",
+      "status": "a_faire",
+      "dueDate": "2026-05-28",
+      "userId": 2,
+      "projectId": "s6bEuthK1HM",
+      "id": "pr17SAv26dI"
+    },
+    {
+      "title": "class personne",
+      "description": "",
+      "priority": "basse",
+      "status": "a_faire",
+      "dueDate": "2026-05-27",
+      "userId": null,
+      "projectId": "pzD0skjZkOc",
+      "id": "byx0cWn8BRg"
+    },
+    {
+      "title": "poly",
+      "description": "",
+      "priority": "moyenne",
+      "status": "en_cours",
+      "dueDate": "2026-05-28",
+      "userId": 2,
+      "projectId": "pzD0skjZkOc",
+      "id": "nNSgSO1tRnQ"
+    },
+    {
+      "title": "use case",
+      "description": "",
+      "priority": "moyenne",
+      "status": "a_faire",
+      "dueDate": "2026-05-27",
+      "userId": 2,
+      "projectId": "g4yz2TdhqXc",
+      "id": "BMJJlCiuaZA"
+    },
+    {
+      "title": "class",
+      "description": "",
+      "priority": "basse",
+      "status": "en_cours",
+      "dueDate": "2026-05-27",
+      "userId": null,
+      "projectId": "g4yz2TdhqXc",
+      "id": "fSxs4yWII6Y"
+    },
+    {
+      "title": "lll",
+      "description": "",
+      "priority": "moyenne",
+      "status": "a_faire",
+      "dueDate": "2026-05-27",
+      "userId": null,
+      "projectId": "pzD0skjZkOc",
+      "id": "E1ap_ml84Pk"
+    },
+    {
+      "title": "login",
+      "description": "",
+      "priority": "moyenne",
+      "status": "a_faire",
+      "dueDate": "2026-05-28",
+      "userId": "OpEL-lISOaI",
+      "projectId": "0L-McI8dqCo",
+      "id": "N31vYODKV0k"
+    },
+    {
+      "title": "register",
+      "description": "",
+      "priority": "moyenne",
+      "status": "a_faire",
+      "dueDate": "2026-05-27",
+      "userId": 2,
+      "projectId": "0L-McI8dqCo",
+      "id": "5K5khrBOSJw"
+    },
+    {
+      "title": "diagramme de classe ",
+      "description": "",
+      "priority": "moyenne",
+      "status": "en_cours",
+      "dueDate": "2026-06-05",
+      "userId": "RcPrEYZd37o",
+      "projectId": "tuUGBQmIep4",
+      "id": "uWYh7x7eRV4"
+    },
+    {
+      "title": "diagramme de cas d'utilsation ",
+      "description": "",
+      "priority": "haute",
+      "status": "en_cours",
+      "dueDate": "2026-06-10",
+      "userId": "2",
+      "projectId": "tuUGBQmIep4",
+      "id": "nqbO2jeSEHc"
+    },
+    {
+      "title": "partie implemtaion de front-end ",
+      "description": "",
+      "priority": "haute",
+      "status": "termine",
+      "dueDate": "2026-06-01",
+      "userId": "2",
+      "projectId": "tuUGBQmIep4",
+      "id": "YlFaPkdpcuI"
+    },
+    {
+      "title": "chercher comment on peut lie fichier JSON par Front via des API",
+      "description": "",
+      "priority": "basse",
+      "status": "a_faire",
+      "dueDate": "2026-06-01",
+      "userId": "2",
+      "projectId": "tuUGBQmIep4",
+      "id": "2xigiTQnMoE"
+    },
+    {
+      "title": "Chercher les images des Poisson  format  .PNG ",
+      "description": "",
+      "priority": "moyenne",
+      "status": "a_faire",
+      "dueDate": "2026-06-07",
+      "userId": "RcPrEYZd37o",
+      "projectId": "Nv73xoVqIAA",
+      "id": "28OsJhMT5lw"
+    },
+    {
+      "title": "ralisation de partie conception pour le rapport ",
+      "description": "",
+      "priority": "basse",
+      "status": "en_cours",
+      "dueDate": "2026-06-14",
+      "userId": "RcPrEYZd37o",
+      "projectId": "Nv73xoVqIAA",
+      "id": "Wl0ARhxLBRg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

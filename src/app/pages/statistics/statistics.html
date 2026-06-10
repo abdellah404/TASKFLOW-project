@@ -1,0 +1,174 @@
+@if (project) {
+<div class="stats-page">
+
+  <!-- Retour -->
+  <button class="back-link" (click)="goBack()">
+    <i class="fa-solid fa-arrow-left"></i> Retour aux projets
+  </button>
+
+  <!-- Header -->
+  <header class="project-header">
+    <div class="project-info">
+      <h1>{{ project.name }}</h1>
+      <p class="project-meta">Statistiques du projet</p>
+    </div>
+    
+    <div class="tabs">
+      <button class="tab" (click)="goToBoard()">Tableau</button>
+      <button class="tab active">Statistiques</button>
+      <button class="tab" (click)="goToTeam()">Équipe</button>
+    </div>
+  </header>
+
+  <!-- KPI principaux -->
+  <div class="kpi-grid">
+    
+    <div class="kpi-card">
+      <div class="kpi-icon icon-total"><i class="fa-solid fa-list-check"></i></div>
+      <div class="kpi-content">
+        <span class="kpi-number">{{ totalTasks }}</span>
+        <span class="kpi-label">Tâches totales</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-icon icon-done"><i class="fa-solid fa-check"></i></div>
+      <div class="kpi-content">
+        <span class="kpi-number" style="color: #16a34a">{{ completedTasks }}</span>
+        <span class="kpi-label">Terminées</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-icon icon-progress">⏳</div>
+      <div class="kpi-content">
+        <span class="kpi-number" style="color: #d97706">{{ inProgressTasks }}</span>
+        <span class="kpi-label">En cours</span>
+      </div>
+    </div>
+
+    <div class="kpi-card kpi-highlight">
+      <div class="kpi-icon icon-percent"><i class="fa-solid fa-chart-simple"></i></div>
+      <div class="kpi-content">
+        <span class="kpi-number">{{ progressPercentage }}%</span>
+        <span class="kpi-label">Avancement</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Barre d'avancement global -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Taux d'avancement global</h2>
+      <span class="card-value">{{ progressPercentage }}%</span>
+    </div>
+    <div class="progress-bar-large">
+      <div 
+        class="progress-fill-large" 
+        [style.width.%]="progressPercentage">
+      </div>
+    </div>
+    <p class="card-footer">
+      {{ completedTasks }} / {{ totalTasks }} tâches terminées
+    </p>
+  </div>
+
+  <!-- 2 colonnes : Priorité + Membres -->
+  <div class="charts-grid">
+    
+    <!-- DONUT : Répartition par priorité -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Répartition par priorité</h2>
+      </div>
+
+      <div class="donut-section">
+        
+        <!-- Le donut SVG -->
+        <div class="donut-wrapper">
+          <svg viewBox="0 0 100 100" class="donut-svg">
+            <!-- Cercle de fond -->
+            <circle 
+              cx="50" cy="50" r="40" 
+              fill="none" 
+              stroke="#f5f5f5" 
+              stroke-width="14" />
+            
+            <!-- Segments colorés -->
+            @for (segment of getDonutSegments(); track segment.color) {
+              <path
+                [attr.d]="segment.path"
+                fill="none"
+                [attr.stroke]="segment.color"
+                stroke-width="14"
+                stroke-linecap="butt" />
+            }
+          </svg>
+          
+          <!-- Total au centre -->
+          <div class="donut-center">
+            <span class="donut-total">{{ totalTasks }}</span>
+            <span class="donut-label">tâches</span>
+          </div>
+        </div>
+
+        <!-- Légende -->
+        <div class="donut-legend">
+          @for (stat of priorityStats; track stat.label) {
+          <div class="legend-item">
+            <span class="legend-dot" [style.background]="stat.color"></span>
+            <div class="legend-info">
+              <span class="legend-label">{{ stat.label }}</span>
+              <span class="legend-count">{{ stat.count }} tâches</span>
+            </div>
+            <span class="legend-percent">{{ getPriorityPercentage(stat.count) }}%</span>
+          </div>
+          }
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BARRES : Tâches par membre -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Tâches par membre</h2>
+      </div>
+
+      <div class="members-stats">
+        @for (stat of memberStats; track stat.member.id) {
+        <div class="member-stat">
+          
+          <div class="member-stat-header">
+            <div class="member-stat-info">
+              <div 
+                class="member-avatar"
+                [style.background]="stat.member.avatarColor">
+                {{ getInitials(stat.member.name) }}
+              </div>
+              <div>
+                <span class="member-name">{{ stat.member.name }}</span>
+                <span class="member-detail">{{ stat.completed }} terminée(s)</span>
+              </div>
+            </div>
+            <span class="member-count">{{ stat.count }}</span>
+          </div>
+
+          <div class="member-bar">
+            <div 
+              class="member-bar-fill"
+              [style.background]="stat.member.avatarColor"
+              [style.width.%]="getMemberPercentage(stat.count)">
+            </div>
+          </div>
+
+        </div>
+        }
+      </div>
+    </div>
+
+  </div>
+
+</div>
+}

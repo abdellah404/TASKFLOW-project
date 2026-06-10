@@ -1,0 +1,145 @@
+<div class="dashboard-page">
+
+  <!-- Header de bienvenue -->
+  <header class="page-header">
+    <h1>Bonjour, {{ adminName }} <span class="wave">👋</span></h1>
+    <p class="subtitle">Vue d'ensemble de la plateforme</p>
+  </header>
+
+  <!-- KPI sur les utilisateurs uniquement -->
+  <div class="kpi-grid">
+    @for (kpi of kpis; track kpi.label) {
+      <div class="kpi-card">
+        
+        <div class="kpi-icon" [style.background]="kpi.color">
+          {{ kpi.icon }}
+        </div>
+        
+        <div class="kpi-content">
+          <span class="kpi-label">{{ kpi.label }}</span>
+          <span class="kpi-value">{{ kpi.value }}</span>
+          <span 
+            class="kpi-trend"
+            [class.up]="kpi.trendUp"
+            *ngIf="kpi.trend">
+            {{ kpi.trend }}
+          </span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- 2 colonnes : Stats hebdo + Activité récente -->
+  <div class="main-grid">
+    
+    <!-- Stats inscriptions semaine -->
+    <div class="card">
+      <header class="card-header">
+        <div>
+          <h2>Nouvelles inscriptions</h2>
+          <p class="card-subtitle">Cette semaine</p>
+        </div>
+        <span class="trend-badge">↗ +{{ trendNewUsers }}%</span>
+      </header>
+
+      <div class="big-number">
+        <span class="number">{{ newUsersThisWeek }}</span>
+        <span class="label">nouveaux utilisateurs</span>
+      </div>
+
+      <!-- Graphique en barres simples -->
+      <div class="chart-bars">
+        @for (stat of weeklyStats; track stat.day) {
+          <div class="bar-column">
+            <div class="bar-wrapper">
+              <div 
+                class="bar-fill"
+                [style.height.%]="getBarHeight(stat.count)"
+                [class.empty]="stat.count === 0">
+                <span class="bar-value" *ngIf="stat.count > 0">
+                  {{ stat.count }}
+                </span>
+              </div>
+            </div>
+            <span class="bar-day">{{ stat.day }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Activité récente -->
+    <div class="card">
+      <header class="card-header">
+        <h2>Activité récente</h2>
+        <span class="card-badge">{{ activities.length }} événements</span>
+      </header>
+
+      <div class="activity-list">
+        @for (activity of activities; track activity.id) {
+          <div class="activity-item">
+            
+            <div 
+              class="activity-icon"
+              [style.background]="activity.iconColor + '15'"
+              [style.color]="activity.iconColor">
+              {{ activity.icon }}
+            </div>
+
+            <div class="activity-content">
+              <p class="activity-title">{{ activity.title }}</p>
+              <p class="activity-description">{{ activity.description }}</p>
+              <span class="activity-time">{{ activity.timeAgo }}</span>
+            </div>
+
+          </div>
+        }
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Actions rapides -->
+  <div class="card actions-card">
+    <header class="card-header">
+      <h2>Actions rapides</h2>
+    </header>
+
+    <div class="quick-actions">
+      
+      <button class="action-btn" (click)="goToUsers()">
+        <div class="action-icon-wrapper">
+          <span class="action-icon">👥</span>
+        </div>
+        <div class="action-content">
+          <span class="action-title">Gérer les utilisateurs</span>
+          <span class="action-desc">Voir, modifier, bloquer les comptes</span>
+        </div>
+        <span class="action-arrow">→</span>
+      </button>
+
+      <button class="action-btn" (click)="goToSettings()">
+        <div class="action-icon-wrapper">
+          <span class="action-icon">⚙️</span>
+        </div>
+        <div class="action-content">
+          <span class="action-title">Paramètres du site</span>
+          <span class="action-desc">Configuration de la plateforme</span>
+        </div>
+        <span class="action-arrow">→</span>
+      </button>
+
+      <button class="action-btn" (click)="goToStats()">
+        <div class="action-icon-wrapper">
+          <span class="action-icon">📈</span>
+        </div>
+        <div class="action-content">
+          <span class="action-title">Statistiques détaillées</span>
+          <span class="action-desc">Voir les indicateurs avancés</span>
+        </div>
+        <span class="action-arrow">→</span>
+      </button>
+
+    </div>
+  </div>
+
+</div>

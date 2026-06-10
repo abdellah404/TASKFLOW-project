@@ -1,0 +1,235 @@
+<div class="users-page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div>
+      <h1>Gestion des utilisateurs</h1>
+      <p class="subtitle">{{ totalUsers }} utilisateurs au total</p>
+    </div>
+    <button class="btn-create" (click)="openCreateModal()">
+      <span>+</span> Ajouter un utilisateur
+    </button>
+  </header>
+
+  <!-- Stats rapides -->
+  <div class="stats-row">
+    <div class="stat-pill">
+      <span class="stat-value">{{ totalUsers }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-pill active">
+      <span class="stat-value">{{ activeUsers }}</span>
+      <span class="stat-label">Actifs</span>
+    </div>
+    <div class="stat-pill blocked">
+      <span class="stat-value">{{ blockedUsers }}</span>
+      <span class="stat-label">Bloqués</span>
+    </div>
+    <div class="stat-pill admin">
+      <span class="stat-value">{{ adminUsers }}</span>
+      <span class="stat-label">Admins</span>
+    </div>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters">
+    
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Rechercher par nom ou email..."
+        class="search-input"
+      />
+    </div>
+
+    <select [(ngModel)]="selectedRole" class="filter-select">
+      <option value="all">Tous les rôles</option>
+      <option value="admin">Administrateurs</option>
+      <option value="user">Utilisateurs</option>
+    </select>
+
+    <select [(ngModel)]="selectedStatus" class="filter-select">
+      <option value="all">Tous les statuts</option>
+      <option value="active">Actifs</option>
+      <option value="blocked">Bloqués</option>
+    </select>
+
+  </div>
+
+  <!-- Tableau -->
+  <div class="users-table" *ngIf="filteredUsers.length > 0">
+    
+    <div class="table-header">
+      <div class="col-user">Utilisateur</div>
+      <div class="col-role">Rôle</div>
+      <div class="col-status">Statut</div>
+      <div class="col-date">Inscription</div>
+      <div class="col-actions">Actions</div>
+    </div>
+
+    @for (user of filteredUsers; track user.id) {
+      <div 
+        class="table-row"
+        [class.blocked-row]="user.isBlocked">
+        
+        <!-- Utilisateur -->
+        <div class="col-user">
+          <div 
+            class="user-avatar"
+            [style.background]="user.avatarColor">
+            {{ getInitials(user.name) }}
+          </div>
+          <div class="user-info">
+            <span class="user-name">{{ user.name }}</span>
+            <span class="user-email">{{ user.email }}</span>
+          </div>
+        </div>
+
+        <!-- Rôle -->
+        <div class="col-role">
+          <span 
+            class="role-badge" 
+            [class.admin]="user.role === 'admin'">
+            {{ user.role === 'admin' ? '🛡️ Admin' : '👤 User' }}
+          </span>
+        </div>
+
+        <!-- Statut -->
+        <div class="col-status">
+          <span 
+            class="status-badge" 
+            [class.active]="!user.isBlocked"
+            [class.blocked]="user.isBlocked">
+            <span class="status-dot"></span>
+            {{ user.isBlocked ? 'Bloqué' : 'Actif' }}
+          </span>
+        </div>
+
+        <!-- Date -->
+        <div class="col-date">
+          <span class="date-main">{{ user.createdAt }}</span>
+          <span class="date-sub">{{ user.lastLogin }}</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="col-actions">
+          <button 
+            class="action-btn btn-role"
+            (click)="toggleRole(user)"
+            [title]="user.role === 'admin' ? 'Rétrograder en user' : 'Promouvoir en admin'">
+            ⚙️
+          </button>
+          <button 
+            class="action-btn btn-edit"
+            (click)="openEditModal(user)"
+            title="Modifier">
+            ✏️
+          </button>
+          <button 
+            class="action-btn btn-block"
+            (click)="toggleBlock(user)"
+            [title]="user.isBlocked ? 'Débloquer' : 'Bloquer'">
+            {{ user.isBlocked ? '🔓' : '🚫' }}
+          </button>
+          <button 
+            class="action-btn btn-delete"
+            (click)="deleteUser(user)"
+            title="Supprimer">
+            🗑️
+          </button>
+        </div>
+
+      </div>
+    }
+
+  </div>
+
+  <!-- État vide -->
+  <div *ngIf="filteredUsers.length === 0" class="empty-state">
+    <div class="empty-icon">🔍</div>
+    <h2>Aucun utilisateur trouvé</h2>
+    <p>Essayez de modifier vos filtres de recherche.</p>
+  </div>
+
+  <!-- Modal d'édition / création -->
+  <div class="modal-overlay" *ngIf="showEditModal" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      
+      <header class="modal-header">
+        <h2>{{ isCreating ? 'Ajouter un utilisateur' : 'Modifier l\'utilisateur' }}</h2>
+        <button class="close-btn" (click)="closeModal()">×</button>
+      </header>
+
+      <div class="modal-body">
+        
+        <div class="form-group">
+          <label for="userName">Nom complet *</label>
+          <input
+            type="text"
+            id="userName"
+            [(ngModel)]="formData.name"
+            placeholder="Ex: Jean Dupont"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="userEmail">Email *</label>
+          <input
+            type="email"
+            id="userEmail"
+            [(ngModel)]="formData.email"
+            placeholder="exemple@email.com"
+          />
+        </div>
+
+        <div class="form-group" *ngIf="isCreating">
+          <label for="userPassword">Mot de passe *</label>
+          <input
+            type="password"
+            id="userPassword"
+            [(ngModel)]="formData.password"
+            placeholder="••••••••"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Rôle</label>
+          <div class="role-options">
+            <label class="role-option" [class.selected]="formData.role === 'user'">
+              <input type="radio" [(ngModel)]="formData.role" value="user" />
+              <span class="role-icon">👤</span>
+              <div>
+                <span class="role-label-text">Utilisateur</span>
+                <span class="role-desc">Accès standard</span>
+              </div>
+            </label>
+            <label class="role-option" [class.selected]="formData.role === 'admin'">
+              <input type="radio" [(ngModel)]="formData.role" value="admin" />
+              <span class="role-icon">🛡️</span>
+              <div>
+                <span class="role-label-text">Administrateur</span>
+                <span class="role-desc">Accès total</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="error-banner" *ngIf="formError">
+          ⚠️ {{ formError }}
+        </div>
+
+      </div>
+
+      <footer class="modal-footer">
+        <button class="btn-secondary" (click)="closeModal()">Annuler</button>
+        <button class="btn-primary" (click)="saveUser()">
+          {{ isCreating ? 'Créer' : 'Enregistrer' }}
+        </button>
+      </footer>
+
+    </div>
+  </div>
+
+</div>

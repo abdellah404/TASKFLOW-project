@@ -1,0 +1,172 @@
+@if (project) {
+<div class="team-page">
+
+  <!-- Retour -->
+  <button class="back-link" (click)="goBack()">
+    <i class="fa-solid fa-arrow-left"></i> Retour aux projets
+  </button>
+
+  <!-- Header -->
+  <header class="project-header">
+    <div class="project-info">
+      <h1>{{ project.name }}</h1>
+      <p class="project-meta">Équipe du projet</p>
+    </div>
+    
+    <div class="tabs">
+      <button class="tab" (click)="goToBoard()">Tableau</button>
+      <button class="tab" (click)="goToStatistics()">Statistiques</button>
+      <button class="tab active">Équipe</button>
+    </div>
+  </header>
+
+  <!-- Barre du haut de la liste -->
+  <div class="team-toolbar">
+    <div class="team-count">
+      <span class="count-number">{{ teamMembers.length }}</span>
+      <span class="count-label">{{ teamMembers.length > 1 ? 'membres' : 'membre' }} dans l'équipe</span>
+    </div>
+    
+    @if (canManageTeam()) {
+    <button 
+      class="btn-invite" 
+      (click)="openInviteModal()">
+      <i class="fa-solid fa-plus"></i> Inviter un membre
+    </button>
+    }
+  </div>
+
+  <!-- Liste des membres -->
+  <div class="members-list">
+    
+    @for (member of membersWithStats; track member.id) {
+    <div 
+      class="member-row">
+      
+      <!-- Avatar -->
+      <div 
+        class="member-avatar"
+        [style.background]="member.avatarColor">
+        {{ getInitials(member.name) }}
+      </div>
+
+      <!-- Infos principales -->
+      <div class="member-content">
+        <div class="member-header">
+          <h3 class="member-name">{{ member.name }}</h3>
+          @if (isOwner(member.id)) {
+          <span class="owner-badge">
+            <i class="fa-solid fa-crown"></i> Propriétaire
+          </span>
+          }
+        </div>
+        
+        <p class="member-email">{{ member.email }}</p>
+
+        <!-- Statistiques du membre -->
+        <div class="member-stats">
+          <div class="stat-item">
+            <span class="stat-icon"><i class="fa-solid fa-list-check"></i></span>
+            <span class="stat-value">{{ member.taskCount }}</span>
+            <span class="stat-label">tâche(s)</span>
+          </div>
+          @if (member.inProgressCount > 0) {
+          <div class="stat-item stat-progress">
+            <span class="stat-icon">⏳</span>
+            <span class="stat-value">{{ member.inProgressCount }}</span>
+            <span class="stat-label">en cours</span>
+          </div>
+          }
+          @if (member.completedCount > 0) {
+          <div class="stat-item stat-done">
+            <span class="stat-icon"><i class="fa-solid fa-check"></i></span>
+            <span class="stat-value">{{ member.completedCount }}</span>
+            <span class="stat-label">terminée(s)</span>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Bouton de suppression -->
+      @if (canManageTeam() && !isOwner(member.id)) {
+        <button
+          class="remove-btn"
+          (click)="removeMember(member.id)"
+          title="Retirer de l'équipe">
+          ×
+        </button>
+      }
+
+    </div>
+    }
+
+  </div>
+
+  <!-- Modal d'invitation -->
+  @if (showInviteModal) {
+  <div class="modal-overlay" (click)="closeInviteModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      
+      <header class="modal-header">
+        <h2>Inviter un membre</h2>
+        <button class="close-btn" (click)="closeInviteModal()">×</button>
+      </header>
+
+      <div class="modal-body">
+        <p class="modal-description">
+          Entrez l'email d'un utilisateur pour l'ajouter à l'équipe du projet.
+        </p>
+
+        <div class="form-group">
+          <label for="inviteEmail">Email de l'utilisateur</label>
+          <div class="email-input">
+            <span class="email-icon"><i class="fa-solid fa-envelope"></i></span>
+            <input
+              type="email"
+              id="inviteEmail"
+              [(ngModel)]="inviteEmail"
+              [ngModelOptions]="{ standalone: true }"
+              (keyup.enter)="inviteMember()"
+              placeholder="exemple@email.com"
+              [class.error]="inviteError"
+            />
+          </div>
+          @if (inviteError) {
+          <small class="error-text">
+            {{ inviteError }}
+          </small>
+          }
+        </div>
+
+        <div class="hint-box">
+          <strong><i class="fa-solid fa-circle-info"></i> Astuce :</strong>
+          <span>Essayez avec amal&#64;test.com ou karim&#64;test.com</span>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button 
+          type="button" 
+          class="btn-secondary" 
+          (click)="closeInviteModal()">
+          Annuler
+        </button>
+        <button 
+          type="button" 
+          class="btn-primary" 
+          (click)="inviteMember()"
+          [disabled]="inviteLoading">
+          @if (!inviteLoading) {
+            <span>Inviter</span>
+          } @else {
+            <span>Recherche...</span>
+          }
+        </button>
+      </footer>
+
+    </div>
+  </div>
+  }
+
+</div>
+}

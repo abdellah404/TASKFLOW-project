@@ -1,0 +1,137 @@
+<div class="tasks-page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div>
+      <h1>Mes Tâches</h1>
+      <p class="subtitle">{{ totalCount }} tâches assignées à vous</p>
+    </div>
+  </header>
+
+  <!-- Cartes statistiques -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number">{{ totalCount }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-card todo">
+      <span class="stat-number">{{ todoCount }}</span>
+      <span class="stat-label">À faire</span>
+    </div>
+    <div class="stat-card in-progress">
+      <span class="stat-number">{{ inProgressCount }}</span>
+      <span class="stat-label">En cours</span>
+    </div>
+    <div class="stat-card done">
+      <span class="stat-number">{{ doneCount }}</span>
+      <span class="stat-label">Terminé</span>
+    </div>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters">
+    
+    <div class="filter-group">
+      <label>Projet</label>
+      <select (change)="onProjectChange($event)">
+        <option value="all">Tous les projets</option>
+        @for (p of projects; track p.id) {
+          <option [value]="p.id">{{ p.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Priorité</label>
+      <select [(ngModel)]="selectedPriority" name="priority">
+        <option value="all">Toutes</option>
+        <option value="haute">Haute</option>
+        <option value="moyenne">Moyenne</option>
+        <option value="basse">Basse</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Statut</label>
+      <select [(ngModel)]="selectedStatus" name="status">
+        <option value="all">Tous</option>
+        <option value="a_faire">À faire</option>
+        <option value="en_cours">En cours</option>
+        <option value="termine">Terminé</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Liste des tâches -->
+  @if (filteredTasks.length > 0) {
+  <div class="tasks-list">
+    
+    @for (task of filteredTasks; track task.id) {
+    <div 
+      class="task-row"
+      (click)="openTask(task)">
+      
+      <!-- Badge priorité -->
+      <span class="priority-badge" [class]="getPriorityClass(task.priority)">
+        {{ getPriorityLabel(task.priority) }}
+      </span>
+
+      <!-- Contenu principal -->
+      <div class="task-main">
+        <div class="task-header">
+          <span class="project-badge">{{ task.projectName }}</span>
+          <span class="status-badge" [class]="getStatusClass(task.status)">
+            {{ getStatusLabel(task.status) }}
+          </span>
+        </div>
+        
+        <h3 class="task-title">{{ task.title }}</h3>
+        
+        @if (task.description) {
+        <p class="task-description">
+          {{ task.description }}
+        </p>
+        }
+
+        <div class="task-footer">
+          <span 
+            class="task-date" 
+            [class.overdue]="isOverdue(task.dueDate, task.status)">
+            <i class="fa-regular fa-calendar"></i> {{ getFormattedDate(task.dueDate) }}
+            @if (isOverdue(task.dueDate, task.status)) {
+            <span class="overdue-label">
+              · En retard
+            </span>
+            }
+          </span>
+        </div>
+      </div>
+
+      <span class="task-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+
+    </div>
+    }
+
+  </div>
+  }
+
+  <!-- État vide -->
+  @if (filteredTasks.length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon"><i class="fa-solid fa-check"></i></div>
+    @if (myTasks.length === 0) {
+    <h2>Aucune tâche assignée</h2>
+    <p>
+      Vous n'avez actuellement aucune tâche à faire. Profitez-en !
+    </p>
+    } @else {
+    <h2>Aucune tâche avec ces filtres</h2>
+    <p>
+      Essayez de modifier les filtres pour voir d'autres tâches.
+    </p>
+    }
+  </div>
+  }
+
+</div>

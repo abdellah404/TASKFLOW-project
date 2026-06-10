@@ -1,0 +1,226 @@
+<div class="auth-layout">
+
+  <!-- PARTIE GAUCHE : Présentation -->
+  <div class="auth-left">
+    <div class="brand">
+      <div class="brand-logo">
+        <span>P1</span>
+      </div>
+      <span class="brand-name">TaskFlow</span>
+    </div>
+
+    <div class="hero">
+      <h1>Rejoignez TaskFlow <span class="highlight">aujourd'hui</span></h1>
+      <p class="hero-subtitle">
+        Créez votre compte gratuitement et commencez à organiser vos projets en quelques minutes.
+      </p>
+
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-number">3</span>
+          <span class="stat-label">Écrans principaux</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Gratuit</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Tâches illimitées</span>
+        </div>
+      </div>
+
+      <ul class="benefits">
+        <li>
+          <span class="benefit-icon"><i class="fa-solid fa-rocket"></i></span>
+          <div>
+            <strong>Démarrage rapide</strong>
+            <p>Créez votre premier projet en moins de 2 minutes</p>
+          </div>
+        </li>
+        <li>
+          <span class="benefit-icon"><i class="fa-solid fa-chart-simple"></i></span>
+          <div>
+            <strong>Suivi visuel</strong>
+            <p>Visualisez l'avancement avec des graphiques clairs</p>
+          </div>
+        </li>
+        <li>
+          <span class="benefit-icon"><i class="fa-solid fa-users"></i></span>
+          <div>
+            <strong>Travail collaboratif</strong>
+            <p>Invitez votre équipe et assignez les tâches</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-info">
+      <span>© 2025 TaskFlow</span>
+      <span>Sécurisé et fiable</span>
+    </div>
+  </div>
+
+  <!-- PARTIE DROITE : Formulaire -->
+  <div class="auth-right">
+    <div class="form-container">
+      
+      <!-- TOGGLE de navigation -->
+      <div class="auth-toggle">
+        <a routerLink="/login" class="toggle-btn">
+          Connexion
+        </a>
+        <a routerLink="/register" class="toggle-btn active">
+          Inscription
+        </a>
+        <div class="toggle-indicator register-position"></div>
+      </div>
+
+      <div class="form-header">
+        <h2>Créer votre compte</h2>
+        <p>Remplissez les informations ci-dessous pour commencer</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+        
+        <div class="form-group">
+          <label for="name">Nom complet</label>
+          <div class="input-wrapper" [class.has-error]="name?.invalid && name?.touched">
+            <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              placeholder="Jean Dupont"
+            />
+          </div>
+          @if (name?.invalid && name?.touched) {
+          <small class="error-text">
+            @if (name?.errors?.['required']) {
+              <span>Le nom est obligatoire</span>
+            }
+            @if (name?.errors?.['minlength']) {
+              <span>Minimum 2 caractères</span>
+            }
+          </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrapper" [class.has-error]="email?.invalid && email?.touched">
+            <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              placeholder="exemple@email.com"
+            />
+          </div>
+          @if (email?.invalid && email?.touched) {
+          <small class="error-text">
+            @if (email?.errors?.['required']) {
+              <span>L'email est obligatoire</span>
+            }
+            @if (email?.errors?.['email']) {
+              <span>Format d'email invalide</span>
+            }
+          </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <div class="input-wrapper" [class.has-error]="password?.invalid && password?.touched">
+            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              formControlName="password"
+              placeholder="••••••••"
+            />
+            <button type="button" class="toggle-password" (click)="togglePassword()">
+              <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+            </button>
+          </div>
+          
+          @if (password?.value) {
+          <div class="password-strength">
+            <div class="strength-bars">
+              <div class="bar" [class.active]="getPasswordStrength() >= 1" [class]="getPasswordStrengthClass()"></div>
+              <div class="bar" [class.active]="getPasswordStrength() >= 2" [class]="getPasswordStrengthClass()"></div>
+              <div class="bar" [class.active]="getPasswordStrength() >= 3" [class]="getPasswordStrengthClass()"></div>
+              <div class="bar" [class.active]="getPasswordStrength() >= 4" [class]="getPasswordStrengthClass()"></div>
+            </div>
+            <span class="strength-label" [class]="getPasswordStrengthClass()">
+              {{ getPasswordStrengthLabel() }}
+            </span>
+          </div>
+          }
+
+          @if (password?.invalid && password?.touched) {
+          <small class="error-text">
+            @if (password?.errors?.['required']) {
+              <span>Le mot de passe est obligatoire</span>
+            }
+            @if (password?.errors?.['minlength']) {
+              <span>Minimum 6 caractères</span>
+            }
+          </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirmer le mot de passe</label>
+          <div class="input-wrapper" [class.has-error]="(confirmPassword?.invalid && confirmPassword?.touched) || passwordMismatch">
+            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              placeholder="••••••••"
+            />
+            <button type="button" class="toggle-password" (click)="toggleConfirmPassword()">
+              <i [class]="showConfirmPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+            </button>
+          </div>
+          @if (confirmPassword?.touched) {
+          <small class="error-text">
+            @if (confirmPassword?.errors?.['required']) {
+              <span>La confirmation est obligatoire</span>
+            }
+            @if (passwordMismatch) {
+              <span>Les mots de passe ne correspondent pas</span>
+            }
+          </small>
+          }
+        </div>
+
+        @if (errorMessage) {
+        <div class="error-banner">
+          <i class="fa-solid fa-triangle-exclamation"></i> {{ errorMessage }}
+        </div>
+        }
+
+        @if (successMessage) {
+        <div class="success-banner">
+          <i class="fa-solid fa-check"></i> {{ successMessage }}
+        </div>
+        }
+
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="registerForm.invalid || isLoading"
+        >
+          @if (!isLoading) {
+            <span>Créer mon compte <i class="fa-solid fa-arrow-right"></i></span>
+          } @else {
+            <span>Création...</span>
+          }
+        </button>
+
+      </form>
+
+    </div>
+  </div>

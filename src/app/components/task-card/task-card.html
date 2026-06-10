@@ -1,0 +1,44 @@
+<div class="task-card" (click)="onEdit($event)">
+  
+  <!-- Badge priorité + menu -->
+  <div class="card-top">
+    <span class="priority-badge" [class]="getPriorityClass()">
+      {{ getPriorityLabel() }}
+    </span>
+    @if (canDelete) {
+    <button class="delete-btn" (click)="onDelete($event)" title="Supprimer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    }
+  </div>
+
+  <!-- Titre -->
+  <h4 class="task-title">{{ task.title }}</h4>
+
+  <!-- Description (si présente) -->
+  @if (task.description) {
+  <p class="task-description">
+    {{ task.description }}
+  </p>
+  }
+
+  <!-- Footer : date + avatar -->
+  <div class="card-footer">
+    @if (task.dueDate) {
+    <div class="task-date">
+      <span class="date-icon"><i class="fa-regular fa-calendar"></i></span>
+      <span>{{ getFormattedDate() }}</span>
+    </div>
+    }
+    
+    @if (assignee) {
+    <div 
+      class="task-assignee" 
+      [style.background]="assignee.avatarColor"
+      [title]="assignee.name">
+      {{ getInitials() }}
+    </div>
+    }
+  </div>
+
+</div>

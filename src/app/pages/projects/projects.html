@@ -1,0 +1,83 @@
+<div class="projects-page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div>
+      <h1>Mes Projets</h1>
+      <p class="subtitle">{{ projects.length }} projets actifs</p>
+    </div>
+    <button class="btn-create" (click)="createNewProject()">
+      <i class="fa-solid fa-plus"></i> Nouveau projet
+    </button>
+  </header>
+
+  <!-- Filtre simple -->
+  <div class="project-filters">
+    <button
+      class="filter-btn"
+      [class.active]="selectedFilter === 'all'"
+      (click)="changeFilter('all')">
+      Tous
+      <span>{{ visibleProjectsCount }}</span>
+    </button>
+    <button
+      class="filter-btn"
+      [class.active]="selectedFilter === 'owner'"
+      (click)="changeFilter('owner')">
+      Mes projets
+      <span>{{ ownerProjectsCount }}</span>
+    </button>
+    <button
+      class="filter-btn"
+      [class.active]="selectedFilter === 'assigned'"
+      (click)="changeFilter('assigned')">
+      Collaborations
+      <span>{{ assignedProjectsCount }}</span>
+    </button>
+  </div>
+
+  <!-- Grille -->
+  <div class="projects-grid">
+    
+    @for (project of projects; track project.id) {
+      <app-project-card
+        [project]="project"
+        [canEdit]="canEditProject(project)"
+        (openProject)="openProject($event)"
+        (editProject)="editProject($event)">
+      </app-project-card>
+    }
+
+    <!-- Carte "Créer un nouveau projet" -->
+    <div class="project-card create-card" (click)="createNewProject()">
+      <div class="create-icon"><i class="fa-solid fa-plus"></i></div>
+      <h3>Nouveau projet</h3>
+      <p>Démarrez un nouveau projet et invitez votre équipe</p>
+    </div>
+
+  </div>
+
+  <!-- État vide -->
+  @if (projects.length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+    <h2>Aucun projet pour l'instant</h2>
+    <p>Créez votre premier projet pour commencer à organiser vos tâches.</p>
+    <button class="btn-create" (click)="createNewProject()">
+      <i class="fa-solid fa-plus"></i> Créer mon premier projet
+    </button>
+  </div>
+  }
+
+  <!-- Modal de création/édition -->
+  @if (showProjectForm) {
+  <app-project-form
+    [availableUsers]="users"
+    [currentUser]="auth.currentUser()"
+    [projectToEdit]="projectToEdit"
+    (save)="saveProject($event)"
+    (cancel)="closeProjectForm()">
+  </app-project-form>
+  }
+
+</div>

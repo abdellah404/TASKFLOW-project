@@ -1,0 +1,94 @@
+@if (project) {
+<div class="board-page">
+
+  <!-- Retour -->
+  <button class="back-link" (click)="goBack()">
+    <i class="fa-solid fa-arrow-left"></i> Retour aux projets
+  </button>
+
+  <!-- Header -->
+  <header class="project-header">
+    <div class="project-info">
+      <h1>{{ project.name }}</h1>
+      <p class="project-meta">
+        {{ totalTasks }} tâches · {{ totalMembers }} membres
+      </p>
+    </div>
+    
+    <div class="project-actions">
+      <div class="tabs">
+        <button class="tab active">Tableau</button>
+        @if (auth.isAdmin()) {
+          <button class="tab" (click)="goToStatistics()">Statistiques</button>
+          <button class="tab" (click)="goToTeam()">Équipe</button>
+        }
+      </div>
+      
+      @if (canManageProject) {
+      <button class="btn-add" (click)="onAddTask()">
+        <i class="fa-solid fa-plus"></i> Nouvelle tâche
+      </button>
+      }
+    </div>
+  </header>
+
+  <!-- Filtres -->
+  <div class="filters-row">
+    <app-filter-bar (filterChange)="onFilterChange($event)"></app-filter-bar>
+  </div>
+
+  <!-- Kanban -->
+  <div class="kanban-board">
+    
+    <app-kanban-column
+      title="À faire"
+      status="a_faire"
+      color="#737373"
+      [tasks]="getFilteredTasks('a_faire')"
+      [members]="members"
+      [canEditTask]="canEditTask"
+      [canDeleteTask]="canDeleteTask"
+      (editTask)="onEditTask($event)"
+      (deleteTask)="onDeleteTask($event)">
+    </app-kanban-column>
+
+    <app-kanban-column
+      title="En cours"
+      status="en_cours"
+      color="#f59e0b"
+      [tasks]="getFilteredTasks('en_cours')"
+      [members]="members"
+      [canEditTask]="canEditTask"
+      [canDeleteTask]="canDeleteTask"
+      (editTask)="onEditTask($event)"
+      (deleteTask)="onDeleteTask($event)">
+    </app-kanban-column>
+
+    <app-kanban-column
+      title="Terminé"
+      status="termine"
+      color="#16a34a"
+      [tasks]="getFilteredTasks('termine')"
+      [members]="members"
+      [canEditTask]="canEditTask"
+      [canDeleteTask]="canDeleteTask"
+      (editTask)="onEditTask($event)"
+      (deleteTask)="onDeleteTask($event)">
+    </app-kanban-column>
+
+  </div>
+
+  <!-- Modal de tâche -->
+  @if (showTaskForm) {
+  <app-task-form
+    [task]="editingTask"
+    [members]="members"
+    [projectId]="projectId"
+    [statusOnly]="statusOnlyMode"
+    (save)="saveTask($event)"
+    (cancel)="closeTaskForm()">
+  </app-task-form>
+  }
+
+</div>
+}

@@ -1,0 +1,11 @@
+<div class="filter-bar">
+  @for (filter of filters; track filter.value) {
+    <button
+      class="filter-btn"
+      [class.active]="activeFilter === filter.value"
+      [style.--filter-color]="filter.color"
+      (click)="selectFilter(filter.value)">
+      {{ filter.label }}
+    </button>
+  }
+</div>
